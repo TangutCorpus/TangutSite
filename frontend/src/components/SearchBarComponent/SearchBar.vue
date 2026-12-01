@@ -58,28 +58,21 @@ import {useRouter} from 'vue-router'
 import BaseButtonComponent from "@/components/BaseButtonComponent/BaseButtonComponent.vue";
 import {useI18n} from "vue-i18n";
 import {computed, ref, watch} from "vue";
+import {getRadicals} from "@/helpers/radicals/radicals";
 
-const props = defineProps<{ query?: string; mode?: string }>()
+const props = defineProps<{ query?: string; mode?: 'texts' | 'dict' }>()
 const emit = defineEmits(['update:query', 'update:mode'])
 const searchInput = ref<HTMLInputElement | null>(null)
 const searchButton = ref<HTMLButtonElement | null>(null)
 const searchContainer = ref<HTMLDivElement | null>(null)
 const userQuery = ref(props.query || '')
-const searchMode = ref<'texts' | 'dict'>('texts')
+const searchMode = ref<'texts' | 'dict'>(props.mode || 'texts')
 const showHistory = ref(false)
 const showTangutPopup = ref(false)
 const {t} = useI18n()
 const router = useRouter()
 
-const radicals = computed(() => {
-  const start = 0x18800
-  const end = 0x18AFF
-  const arr: string[] = []
-  for (let cp = start; cp <= end; cp++) {
-    arr.push(String.fromCodePoint(cp))
-  }
-  return arr
-})
+const radicals = computed(() => getRadicals())
 
 const toggleTangutPopup = () => {
   showTangutPopup.value = !showTangutPopup.value
@@ -89,13 +82,16 @@ const selectRadical = (radical: string) => {
   userQuery.value += radical
 }
 
+watch(() => props.mode, (newMode) => {
+  if (newMode) {
+    searchMode.value = newMode
+  }
+})
+
 const setSearchMode = (mode: 'texts' | 'dict') => {
   searchMode.value = mode
+  emit('update:mode', mode)
 }
-
-watch(() => props.query, (newQuery) => {
-  userQuery.value = newQuery || ''
-})
 
 const handleSearch = () => {
   showHistory.value = false

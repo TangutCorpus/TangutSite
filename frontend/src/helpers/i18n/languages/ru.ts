@@ -1,4 +1,122 @@
 const ru = {
+    common: {
+        loading: "Загрузка...",
+        save: "Сохранить",
+        saving: "Сохранение...",
+        cancel: "Отмена",
+        hide: "Скрыть",
+        delete: "Удалить"
+    },
+    languages: {
+        ru: "Русский",
+        en: "Английский",
+        zh_tw: "Китайский (традиционный)",
+        zh_cn: "Китайский (упрощёный)",
+    },
+    DictionaryArticlePage: {
+        title: "Словарная статья",
+        edit: "Редактировать",
+        loading: "Загрузка статьи..."
+    },
+    CharacterCard: {
+        key: "Ключ",
+        strokes: "черт",
+        components: "Компоненты",
+        seaOfWriting: "Анализ «Моря письмен»",
+        seaOfWritingHint: "Анализ структуры иероглифа согласно древнему словарю «Море письмен» (Вэньхай).",
+        roles: {
+            semantic: "Семантик",
+            phonetic: "Фонетик",
+            chinesePhonetic: "Кит. фонетик",
+            other: "Другое"
+        }
+    },
+    RawDataCard: {
+        tabs: {
+            main: "Основное",
+            correspondences: "Соответствия"
+        },
+        strokeCountTotal: "Общее кол-во черт",
+        initials: "Инициали",
+        tone: "Тон",
+        rhymes: "Рифмы",
+        rhymeLabel: "Рифма {number}",
+        fanqie: "Фаньце",
+        chineseCharacters: "Кит. эквиваленты",
+        tibetanSyllables: "Тибетские слоги",
+        sanskritSyllables: "Санскритские слоги"
+    },
+    ReconstructionsCard: {
+        title: "Реконструкции",
+        deprecated: "устар.",
+        hideDeprecated: "Скрыть устаревшие",
+        showDeprecated: "Показать устаревшие ({count})"
+    },
+    DictionaryReferencesCard: {
+        title: "Ссылки на словари",
+        remove: "Удалить ссылку",
+        add: "Добавить ссылку",
+        selectDict: "Выберите словарь",
+        pageOrNumber: "Стр. / Номер",
+        save: "Добавить"
+    },
+    CharacterImagesCard: {
+        title: "Формы иероглифа в текстах"
+    },
+    CompoundWordsCard: {
+        title: "Составные слова"
+    },
+    RelatedWordsCard: {
+        title: "Родственные слова (Гьялронгские)"
+    },
+    CorpusExamplesCard: {
+        title: "Примеры из корпуса"
+    },
+    DictionaryEdit: {
+        createTitle: "Создание словарной статьи",
+        editTitle: "Редактирование статьи",
+        sections: {
+            basic: "Основная информация",
+            components: "Разбиение на элементы",
+            phonology: "Фонетика и структура",
+            compoundWords: "Составные слова"
+        },
+        character: "Иероглиф",
+        unicodeCode: "Код Юникода",
+        unicodeKey: "Ключ Юникода",
+        strokeCountUnicode: "Черт (Unicode)",
+        strokeCountTotal: "Черт (Общее)",
+        tone: "Тон",
+        seaOfWriting: "Море письмен (4 знака)",
+        linkedArticleId: "ID связанной статьи",
+        addComponent: "Добавить элемент",
+        compoundText: "Слово",
+        compoundMeaning: "Значение",
+        enterMeaning: "Введите перевод слова",
+        addCompoundWord: "Добавить составное слово",
+        note: "Примечание"
+    },
+    About: {
+        title: "Тангутское Наследие",
+        subtitle: "2026",
+        historyTitle: "Забытая письменность",
+        historyP1: "Тангутское письмо (си-ся) — одна из самых сложных и загадочных систем письма в истории человечества. Созданная в XI веке для нужд Великого государства Си Ся, она насчитывает более 6000 уникальных знаков, каждый из которых по сложности может превосходить китайский иероглиф.",
+        historyP2: "После падения государства под ударами войск Чингисхана в 1227 году, язык был практически забыт на семь столетий, пока в начале XX века не были обнаружены бесценные рукописи в мертвом городе Хара-Хото.",
+        missionTitle: "Миссия нашего проекта",
+        missionText: "Мы создаем цифровую среду для дешифровки и изучения тангутских текстов. Наша цель — сделать древние манускрипты доступными для исследователей и лингвистов нового поколения, сочетая филологическую точность с современными технологиями обработки данных.",
+        featuresTitle: "Особенности системы",
+        features: [
+            "Полное отсутствие заимствованных знаков",
+            "Сверхсложная идеографическая структура",
+            "Уникальные буддийские канонические тексты",
+            "Логическая система построения радикалов"
+        ],
+        stats: {
+            characters: "знаков",
+            year: "год",
+            texts: "текстов"
+        }
+    },
     AuthComponent: {
         email: 'Email',
         nickname: 'Никнейм',
@@ -13,6 +131,7 @@ const ru = {
         registrationHeader: 'Регистрация',
         signInHeader: 'Вход'
     }, HeaderNavComponent: {
+        dictionary: 'Словарь',
         aboutPage: 'О нас',
         library: 'Библиотека',
         signIn: 'Вход',
@@ -48,8 +167,6 @@ const ru = {
         error: "Ошибка",
         notAccessible: "Страница недоступна…",
         page: "Страница",
-        russian: "Русскй",
-        english: "Английский"
     }, TextMetadataEdit: {
         textMetadata: "Метаданные текста",
         deleteProperty: "Удалить свойство",
@@ -58,15 +175,23 @@ const ru = {
         date: "Дата создания",
         description: "Описание",
         material: "Материал",
-        storage: "Хранение"
+        storage: "Хранение",
+        catalog: "Каталогизация",
+        repository: "Место хранения",
+        form: "Форма",
+        height: "Высота",
+        width: "Ширина",
+        frameType: "Тип рамки",
+        frameHeight: "Высота рамки",
+        pages: "Количество страниц",
+        linesPerPage: "Строк на странице",
+        charactersPerLine: "Иероглифов в строке"
     }, TextEditPage: {
         addFragment: "Добавить фрагмент",
         textName: "Название текста",
         toSave: "Сохранить",
         saved: "Сохранено"
     }, TranslationListEdit: {
-        russian: "Русский",
-        english: "Английский",
         editTranslations: "Редактировать переводы",
         addTranslation: "Добавить перевод",
         originalText: "Оригинальный текст",
@@ -74,11 +199,10 @@ const ru = {
     }, TextFragmentEditPage: {
         save: "Сохранить"
     }, TranslationList: {
+        original: "Оригинал",
         translations: "Переводы",
         error: "Ошибка",
         noTranslations: "Нет доступных переводов…",
-        english: "Английский",
-        russian: "Русский"
     }, TextFragmentPage: {
         text: "Текст",
         page: "Страница",
@@ -112,6 +236,9 @@ const ru = {
         email: "Email",
         realName: "ФИО",
         role: "Права"
+    }, DictionaryIndexPage: {
+        title: "Словарь",
+        totalCount: "Всего статей"
     }
 }
 
