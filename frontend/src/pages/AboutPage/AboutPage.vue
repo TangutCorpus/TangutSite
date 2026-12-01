@@ -62,7 +62,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-const { t, tm } = useI18n();
+const { t } = useI18n();
 
 const stats = [
   { value: '~10', label: 'characters' },

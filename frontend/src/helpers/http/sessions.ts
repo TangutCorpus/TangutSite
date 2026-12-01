@@ -1,13 +1,15 @@
 import api from "./api";
 import {ERRORS, sendError} from "@/helpers/http/errors";
 import {
+    DictionaryArticle,
+    DictionaryReference,
+    DictionaryReferenceRequest,
     LoginRequest,
     SignupRequest,
     TextPage,
     TextPageRequest,
     TextRequest,
-    UploadResponse,
-    User
+    User,
 } from "@/helpers/http/interfaces";
 
 export async function login(credentials: LoginRequest): Promise<String | null> {
@@ -48,19 +50,18 @@ export async function getCurrentUser(): Promise<User | null> {
     }
 }
 
-export async function uploadImage(file: File): Promise<string | null> {
-    const formData = new FormData();
-    formData.append("file", file);
+export async function uploadImages(files: File[] | FileList): Promise<string[]> {
+    const formData = new FormData()
 
-    try {
-        const res = await api.post<UploadResponse>("/image/upload", formData, {
-            headers: {"Content-Type": "multipart/form-data"},
-        });
-        return res.data.id;
-    } catch (err) {
-        sendError(ERRORS.IMAGE_UPLOAD_FAILED, err);
-        return null;
+    const arr = Array.isArray(files) ? files : Array.from(files)
+
+    for (const file of arr) {
+        formData.append("file", file)
     }
+
+    const res = await api.post<{ ids: string[] }>("/image/upload", formData, {headers: {"Content-Type": undefined}})
+
+    return res.data.ids
 }
 
 export async function getImage(id: string): Promise<Blob | null> {
@@ -199,8 +200,7 @@ export const getAllDictionaryResults = async (): Promise<DictionaryArticle[]> =>
     try {
         const response = await api.get<DictionaryArticle[]>('/search', {
             params: {
-                query: '',
-                mode: 'dict'
+                query: '', mode: 'dict'
             }
         })
         return response.data
@@ -240,56 +240,6 @@ export async function deleteUser(id: string): Promise<boolean> {
     }
 }
 
-import type {
-    DictionaryArticle,
-    DictionaryInfo,
-    DictionaryReference,
-    DictionarySearchResult,
-} from '@/helpers/http/interfaces'
-
-const BASE = import.meta.env.VITE_API_BASE_URL ?? ''
-
-async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-    const res = await fetch(`${BASE}${path}`, {
-        headers: { 'Content-Type': 'application/json' },
-        ...init,
-    })
-    if (!res.ok) throw new Error(`API error ${res.status}: ${path}`)
-    return res.json() as Promise<T>
-}
-
-export const getAvailableDictionaries = async (): Promise<DictionaryInfo[]> => {
-    try {
-        const res = await api.get('/dict/dictionaries');
-        return res.data;
-    } catch (err) {
-        return [];
-    }
-}
-export const addDictionaryReference = async (
-    articleId: string,
-    reference: DictionaryReference,
-): Promise<DictionaryReference[]> => {
-    const res = await api.post(`/dict/articles/${articleId}/references`, reference);
-    return res.data;
-}
-
-export const removeDictionaryReference = async (
-    articleId: string,
-    dictionaryId: string,
-): Promise<DictionaryReference[]> => {
-    const res = await api.delete(`/dict/articles/${articleId}/references/${dictionaryId}`);
-    return res.data;
-}
-
-export const searchDictionary = async (query: string): Promise<DictionarySearchResult[]> => {
-    try {
-        const res = await api.get(`/dict/search`, { params: { q: query } });
-        return res.data;
-    } catch (err) {
-        return [];
-    }
-}
 export async function getDictionaryArticle(id: string): Promise<DictionaryArticle | null> {
     try {
         const res = await api.get<DictionaryArticle>(`/dict/articles/${id}`);
@@ -310,12 +260,72 @@ export async function createDictionaryArticle(article: Partial<DictionaryArticle
     }
 }
 
-export async function updateDictionaryArticle(id: string, article: DictionaryArticle): Promise<boolean> {
+export async function updateDictionaryArticle(id: string, article: Partial<DictionaryArticle>): Promise<boolean> {
     try {
         const res = await api.put(`/dict/articles/${id}`, article);
         return res.status === 200 || res.status === 204;
     } catch (err) {
         sendError(ERRORS.UPDATE_TEXT_FAILED, err);
+        return false;
+    }
+}
+
+export async function deleteDictionaryArticle(id: string): Promise<boolean> {
+    try {
+        const res = await api.delete(`/dict/articles/${id}`);
+        return res.data != null;
+    } catch (err) {
+        sendError(ERRORS.DELETE_USER_FAILED, err);
+        return false;
+    }
+}
+
+export async function getAllReferences(): Promise<DictionaryReference[]> {
+    try {
+        const res = await api.get<DictionaryReference[]>("/dict/references");
+        return res.data;
+    } catch (err) {
+        sendError(ERRORS.FETCH_ALL_USERS_FAILED, err);
+        return [];
+    }
+}
+
+export async function getReferenceById(id: string): Promise<DictionaryReference | null> {
+    try {
+        const res = await api.get<DictionaryReference>(`/dict/references/${id}`);
+        return res.data;
+    } catch (err) {
+        sendError(ERRORS.FETCH_USER_FAILED, err);
+        return null;
+    }
+}
+
+export async function createReferences(request: DictionaryReferenceRequest): Promise<string | null> {
+    try {
+        const res = await api.post("/dict/references", request);
+        return res.data;
+    } catch (err) {
+        sendError(ERRORS.CREATE_TEXT_FAILED, err);
+        return null;
+    }
+}
+
+export async function updateReferences(id: string, article: Partial<DictionaryReference>): Promise<boolean> {
+    try {
+        const res = await api.put(`/dict/references/${id}`, article);
+        return res.status === 200 || res.status === 204;
+    } catch (err) {
+        sendError(ERRORS.UPDATE_TEXT_FAILED, err);
+        return false;
+    }
+}
+
+export async function deleteReferences(id: string): Promise<boolean> {
+    try {
+        const res = await api.delete(`/dict/references/${id}`);
+        return res.data != null;
+    } catch (err) {
+        sendError(ERRORS.DELETE_USER_FAILED, err);
         return false;
     }
 }

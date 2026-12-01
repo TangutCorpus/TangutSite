@@ -15,7 +15,6 @@
         {{ availableProperties[section] }}: {{ fields }}
       </div>
     </div>
-
     <div class="col-span-4">
       <GlossedText :textPages="textPages"/>
     </div>
@@ -27,13 +26,13 @@
 
 <script setup lang="ts">
 import {onMounted, computed, Ref, ref} from 'vue'
-import GlossedText from '@/pages/TextPage/components/GlossedText.vue'
+import GlossedText from '@/components/GlossedText.vue'
 import {parseXmlComment} from '@/helpers/xml/xmlParser'
 import {useRoute, useRouter} from 'vue-router'
 import {TextPage} from "@/helpers/http/interfaces";
 import {getTextById, getTextPageById} from "@/helpers/http/sessions";
 import NotFoundPage from "@/pages/NotFoundPage/NotFoundPage.vue";
-import BaseButton from '@/components/BaseButtonComponent/BaseButtonComponent.vue'
+import BaseButton from '@/components/BaseButtonComponent.vue'
 import {useI18n} from "vue-i18n";
 
 const router = useRouter()
@@ -49,7 +48,8 @@ const editTextPage = () => {
 }
 
 onMounted(async () => {
-  text.value = await getTextById(currentTextId)
+  const textId = Array.isArray(currentTextId) ? currentTextId[0] : currentTextId
+  text.value = await getTextById(textId)
   parsedComment.value = parseXmlComment(text.value.comment)
 
   for (const pageId of text.value.pageIds) {

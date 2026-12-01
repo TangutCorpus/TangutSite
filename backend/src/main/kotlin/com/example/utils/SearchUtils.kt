@@ -13,13 +13,6 @@ class CustomIlikeOp(val left: Expression<*>, val right: Expression<*>) : Op<Bool
     }
 }
 
-class CustomJsonbIlikeOp(val col: Column<*>, val pattern: String) : Op<Boolean>() {
-    override fun toQueryBuilder(queryBuilder: QueryBuilder) {
-        queryBuilder.append("(").append(col).append("::text) ILIKE ")
-        queryBuilder.registerArgument(VarCharColumnType(), pattern)
-    }
-}
-
 abstract class BaseRSQLVisitor : NoArgRSQLVisitorAdapter<Op<Boolean>>() {
     override fun visit(node: AndNode): Op<Boolean> =
         node.children.map { it.accept(this) }.reduce { acc, op -> acc and op }

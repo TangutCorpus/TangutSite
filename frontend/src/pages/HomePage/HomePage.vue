@@ -6,5 +6,5 @@
 </template>
 
 <script lang="ts" setup>
-import SearchBar from '@/components/SearchBarComponent/SearchBar.vue'
+import SearchBar from '@/components/SearchBar.vue'
 </script>

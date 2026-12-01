@@ -22,10 +22,10 @@
 <script setup lang="ts">
 import {onMounted, Ref, ref} from 'vue';
 import {useRoute, useRouter} from 'vue-router'
-import TextFragmentEdit from '@/components/TextFragmentEdit/TextFragmentEdit.vue';
-import BaseButton from '@/components/BaseButtonComponent/BaseButtonComponent.vue';
+import TextFragmentEdit from '@/components/TextFragmentEdit.vue';
+import BaseButton from '@/components/BaseButtonComponent.vue';
 import TextPage from "@/pages/TextPage/TextPage.vue";
-import {getTextPageById, updateText, updateTextPage} from "@/helpers/http/sessions";
+import {getTextPageById, updateTextPage} from "@/helpers/http/sessions";
 
 const route = useRoute();
 const router = useRouter()
@@ -33,7 +33,8 @@ const fragment: Ref<TextPage> = ref(null);
 
 onMounted(async () => {
   const fragmentId = route.params.id;
-  fragment.value = await getTextPageById(fragmentId);
+  const id = Array.isArray(fragmentId) ? fragmentId[0] : fragmentId
+  fragment.value = await getTextPageById(id);
 });
 
 const saveFragment = async () => {

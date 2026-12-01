@@ -11,7 +11,6 @@ import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.sessions.*
-import kotlinx.serialization.json.Json
 
 fun Route.authRoutes(securityService: SecurityService, userService: UserService) {
     post("/auth/login") {

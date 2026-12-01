@@ -67,10 +67,6 @@
         @apply bg-black text-white hover:bg-gray-700 compact-padding font-medium rounded-r focus:outline-none focus:ring-2 focus:ring-blue-500;
     }
 
-    .button-mode {
-        @apply compact-padding border rounded focus:outline-none;
-    }
-
     .button-primary {
         @apply bg-indigo-600 text-white hover:bg-indigo-700 compact-padding font-medium rounded-md;
     }

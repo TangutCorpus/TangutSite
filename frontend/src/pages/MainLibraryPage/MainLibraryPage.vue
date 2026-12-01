@@ -28,10 +28,10 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import LibraryCard from '@/pages/MainLibraryPage/components/LibraryCard.vue'
+import LibraryCard from '@/components/LibraryCard.vue'
 import { getAllTexts } from "@/helpers/http/sessions.js"
 
 const router = useRouter()

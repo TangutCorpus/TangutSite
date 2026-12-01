@@ -18,11 +18,11 @@
 
 <script setup lang="ts">
 import {onMounted, Ref, ref} from 'vue'
-import TextFragmentPreview from '@/pages/TextEditPage/components/TextFragmentPreview.vue'
-import TextFragmentEditPopup from '@/pages/TextEditPage/components/TextFragmentEditPopup.vue'
-import BaseButton from '@/components/BaseButtonComponent/BaseButtonComponent.vue'
+import TextFragmentPreview from '@/components/TextFragmentPreview.vue'
+import TextFragmentEditPopup from '@/components/TextFragmentEditPopup.vue'
+import BaseButton from '@/components/BaseButtonComponent.vue'
 import {useRoute} from 'vue-router'
-import TextMetadataEdit from '@/pages/TextEditPage/components/TextMetadataEdit.vue'
+import TextMetadataEdit from '@/components/TextMetadataEdit.vue'
 import {useI18n} from "vue-i18n";
 import {
   createText,
@@ -30,13 +30,13 @@ import {
   getTextById,
   getTextPageById,
   updateText,
-  uploadImage
+  uploadImages
 } from "@/helpers/http/sessions.js";
 import {Text, TextPage, TextPageRequest} from "@/helpers/http/interfaces";
 
 const route = useRoute()
 const {t} = useI18n()
-const currentId = route.params.id || '[[editing]'
+const currentId = route.params.id || '[[editing]]'
 const text: Ref<Text> = ref({
   id: "",
   title: "",
@@ -59,7 +59,6 @@ const fetchTextData = async () => {
       page.translationsXML = JSON.parse(page.translationsXML)
       page['images'] = []
       pages.value.push(page)
-      pageNumber++
     }
   }
 }
@@ -125,7 +124,7 @@ const saveText = async () => {
         imagesIDs: imageIds,
         pageNumber: page.pageNumber,
         pureText: page.pureText,
-        glossedTextXML: "",
+        glossedTextXML: page.glossedTextXML,
         translationsXML: JSON.stringify(page.translationsXML),
       }
       const pageId = await createTextPage(pageRequest)

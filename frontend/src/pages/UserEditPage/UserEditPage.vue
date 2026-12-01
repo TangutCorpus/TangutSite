@@ -17,11 +17,11 @@
 </template>
 
 <script setup lang="ts">
-import {computed, onMounted, Ref, ref} from 'vue'
-import UserAvatarUpload from '@/pages/UserEditPage/components/UserAvatarUpload.vue'
-import UserContactEdit from '@/pages/UserEditPage/components/UserContactEdit.vue'
-import UserBiographyEdit from '@/pages/UserEditPage/components/UserBiographyEdit.vue'
-import BaseButton from '@/components/BaseButtonComponent/BaseButtonComponent.vue'
+import {onMounted, Ref, ref} from 'vue'
+import UserAvatarUpload from '@/components/UserAvatarUpload.vue'
+import UserContactEdit from '@/components/UserContactEdit.vue'
+import UserBiographyEdit from '@/components/UserBiographyEdit.vue'
+import BaseButton from '@/components/BaseButtonComponent.vue'
 import DefaultAvatar from '@/assets/images/404.svg'
 import {useRoute, useRouter} from 'vue-router'
 import NotFoundPage from '@/pages/NotFoundPage/NotFoundPage.vue'
@@ -36,7 +36,8 @@ const isLoading = ref(true)
 const isOwner = ref(false)
 
 const fetchUser = async () => {
-  const userId = route.params.id
+  const routeId = route.params.id
+  const userId = Array.isArray(routeId) ? routeId[0] : routeId;
   user.value = await getUserById(userId)
   isLoading.value = false
   isOwner.value = userId === user.value.id

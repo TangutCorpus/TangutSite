@@ -64,7 +64,8 @@ const en = {
         title: "Character Forms in Texts"
     },
     CompoundWordsCard: {
-        title: "Compound Words"
+        title: "Compound Words",
+        searchPosition: "Search Character Position",
     },
     RelatedWordsCard: {
         title: "Related Words (Gyalrongic)"
@@ -79,7 +80,17 @@ const en = {
             basic: "Basic Information",
             components: "Component Breakdown",
             phonology: "Phonology & Structure",
-            compoundWords: "Compound Words"
+            compoundWords: "Compound Words",
+            initials: "Initials",
+            rhymes: "Rhymes",
+            fanqie: "Fanqie",
+            reconstructions: "Reconstructions",
+            dictionaryReferences: "Dictionary References",
+            chineseCharacters: "Chinese Equivalents",
+            tibetanSyllables: "Tibetan Syllables",
+            sanskritSyllables: "Sanskrit Syllables",
+            relatedWords: "Related Words",
+            corpusExamples: "Corpus Examples"
         },
         character: "Character",
         unicodeCode: "Unicode Code",
@@ -94,7 +105,42 @@ const en = {
         compoundMeaning: "Meaning",
         enterMeaning: "Enter word meaning",
         addCompoundWord: "Add Compound Word",
-        note: "Note"
+        note: "Note",
+        romanization: "Romanization",
+        sources: "Sources",
+        addSource: "Add Source",
+        addInitial: "Add Initial",
+        rhymeNumber: "Number",
+        chapter: "Chapter",
+        addRhyme: "Add Rhyme",
+        fanqieChars: "Characters",
+        romanizedResult: "Romanized Result",
+        addFanqie: "Add Fanqie",
+        author: "Author",
+        year: "Year",
+        value: "Value",
+        deprecated: "Deprecated",
+        addReconstruction: "Add Reconstruction",
+        dictionaryId: "Dictionary ID",
+        dictionaryName: "Dictionary Name",
+        pageOrNumber: "Page / Number",
+        addDictionaryReference: "Add Dictionary Reference",
+        textId: "Text ID",
+        textTitle: "Text Title",
+        addChineseChar: "Add Chinese Character",
+        syllable: "Syllable",
+        addTibetanSyllable: "Add Tibetan Syllable",
+        language: "Language",
+        addSanskritSyllable: "Add Sanskrit Syllable",
+        form: "Form",
+        meaning: "Meaning",
+        addRelatedWord: "Add Related Word",
+        pageNumber: "Page №",
+        segments: "Segments",
+        highlighted: "Highlighted",
+        addSegment: "Add Segment",
+        openPage: "Open page",
+        addCorpusExample: "Add Corpus Example"
     },
     About: {
         title: "Tangut Heritage",
@@ -238,7 +284,8 @@ const en = {
         role: "Role"
     }, DictionaryIndexPage: {
         title: "Dictionary",
-        totalCount: "Number of articles"
+        totalCount: "Number of articles",
+        empty: "No articles"
     }
 }
 

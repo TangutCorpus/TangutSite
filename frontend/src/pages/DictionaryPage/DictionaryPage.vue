@@ -41,8 +41,8 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router' // Добавили роутер
-import SearchResultCard from '@/pages/SearchResultPage/components/SearchResultCard.vue'
+import { useRouter } from 'vue-router'
+import SearchResultCard from '@/components/SearchResultCard.vue'
 import { getAllDictionaryResults } from '@/helpers/http/sessions'
 import type { DictionaryArticle } from '@/helpers/http/interfaces'
 

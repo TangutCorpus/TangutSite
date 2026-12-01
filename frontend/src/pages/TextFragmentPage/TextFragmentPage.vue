@@ -12,7 +12,7 @@
       <ImageGallery :images="images" @open-slider="isSliderOpen = true"/>
       <div class="mt-6">
         <TranslationList
-            :pureText="page.pureText"
+            :pureText="page.glossedTextXML"
             :translations="page.translationsXML"
         />
       </div>
@@ -29,9 +29,9 @@
 <script setup lang="ts">
 import {onMounted, Ref, ref} from 'vue';
 import {useRoute, useRouter} from 'vue-router'
-import ImageGallery from '@/pages/TextFragmentPage/components/ImageGallery.vue';
-import ImageSlider from '@/pages/TextFragmentPage/components/ImageSlider.vue';
-import TranslationList from '@/pages/TextFragmentPage/components/TranslationList.vue';
+import ImageGallery from '@/components/ImageGallery.vue';
+import ImageSlider from '@/components/ImageSlider.vue';
+import TranslationList from '@/components/TranslationList.vue';
 import defaultImage from '@/assets/images/404.svg';
 import {TextPage} from "@/helpers/http/interfaces";
 import {getImage, getTextById, getTextPageById} from "@/helpers/http/sessions";
@@ -46,9 +46,9 @@ const textTitle = ref('')
 
 onMounted(async () => {
   const {id} = route.params
-  page.value = await getTextPageById(id)
-  const text = await getTextById(page.value.textId)
-  textTitle.value = text.title
+  const textId = Array.isArray(id) ? id[0] : id
+  page.value = await getTextPageById(textId)
+  textTitle.value = await getTextById(page.value.textId).then(text => text.title)
   if (page.value.imagesIDs && page.value.imagesIDs.length > 0) {
     const imageRequests = page.value.imagesIDs.map(async (imageId) => {
       try {

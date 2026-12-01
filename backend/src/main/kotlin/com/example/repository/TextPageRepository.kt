@@ -1,3 +1,5 @@
+@file:Suppress("DuplicatedCode", "DuplicatedCode")
+
 package com.example.repository
 
 import com.example.model.TextPage
@@ -6,16 +8,14 @@ import com.example.model.Texts
 import com.example.utils.BaseRSQLVisitor
 import com.example.utils.CustomIlikeOp
 import com.example.utils.isRsql
-import com.example.utils.toUUIDOrNull
 import cz.jirutka.rsql.parser.RSQLParser
-import cz.jirutka.rsql.parser.ast.*
+import cz.jirutka.rsql.parser.ast.ComparisonNode
 import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
-import org.jetbrains.exposed.sql.SqlExpressionBuilder.like
-import org.jetbrains.exposed.sql.SqlExpressionBuilder.neq
 import org.jetbrains.exposed.sql.transactions.transaction
 import java.util.*
 
+@Suppress("DuplicatedCode", "DuplicatedCode")
 class TextPageRepository(private val db: Database) {
     init {
         transaction {
@@ -34,10 +34,8 @@ class TextPageRepository(private val db: Database) {
             buildGlobalTextPageSearch(query)
         }
 
-        (TextPages innerJoin Texts)
-            .selectAll()
-            .where { expression or CustomIlikeOp(Texts.title, stringParam("%$query%")) }
-            .map { it.toTextPage() }
+        (TextPages innerJoin Texts).selectAll()
+            .where { expression or CustomIlikeOp(Texts.title, stringParam("%$query%")) }.map { it.toTextPage() }
     }
 
     private fun buildGlobalTextPageSearch(query: String): Op<Boolean> {

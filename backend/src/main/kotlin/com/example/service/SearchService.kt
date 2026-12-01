@@ -1,7 +1,6 @@
 package com.example.service
 
 import com.example.model.DictionaryArticle
-import com.example.model.Text
 import com.example.model.TextPage
 import com.example.repository.DictionaryRepository
 import com.example.repository.TextPageRepository

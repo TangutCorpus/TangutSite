@@ -11,7 +11,7 @@ const ru = {
         ru: "Русский",
         en: "Английский",
         zh_tw: "Китайский (традиционный)",
-        zh_cn: "Китайский (упрощёный)",
+        zh_cn: "Китайский (упрощённый)",
     },
     DictionaryArticlePage: {
         title: "Словарная статья",
@@ -64,7 +64,8 @@ const ru = {
         title: "Формы иероглифа в текстах"
     },
     CompoundWordsCard: {
-        title: "Составные слова"
+        title: "Составные слова",
+        searchPosition: "Позиция искомого иероглифа",
     },
     RelatedWordsCard: {
         title: "Родственные слова (Гьялронгские)"
@@ -79,7 +80,17 @@ const ru = {
             basic: "Основная информация",
             components: "Разбиение на элементы",
             phonology: "Фонетика и структура",
-            compoundWords: "Составные слова"
+            compoundWords: "Составные слова",
+            initials: "Инициали",
+            rhymes: "Рифмы",
+            fanqie: "Фаньце",
+            reconstructions: "Реконструкции",
+            dictionaryReferences: "Ссылки на словари",
+            chineseCharacters: "Китайские эквиваленты",
+            tibetanSyllables: "Тибетские слоги",
+            sanskritSyllables: "Санскритские слоги",
+            relatedWords: "Родственные слова",
+            corpusExamples: "Примеры из корпуса"
         },
         character: "Иероглиф",
         unicodeCode: "Код Юникода",
@@ -94,7 +105,42 @@ const ru = {
         compoundMeaning: "Значение",
         enterMeaning: "Введите перевод слова",
         addCompoundWord: "Добавить составное слово",
-        note: "Примечание"
+        note: "Примечание",
+        romanization: "Романизация",
+        sources: "Источники",
+        addSource: "Добавить источник",
+        addInitial: "Добавить инициаль",
+        rhymeNumber: "Номер",
+        chapter: "Глава",
+        addRhyme: "Добавить рифму",
+        fanqieChars: "Иероглифы",
+        romanizedResult: "Романизированный результат",
+        addFanqie: "Добавить фаньце",
+        author: "Автор",
+        year: "Год",
+        value: "Значение",
+        deprecated: "Устаревшее",
+        addReconstruction: "Добавить реконструкцию",
+        dictionaryId: "ID словаря",
+        dictionaryName: "Название словаря",
+        pageOrNumber: "Страница / Номер",
+        addDictionaryReference: "Добавить ссылку на словарь",
+        textId: "ID текста",
+        textTitle: "Название текста",
+        addChineseChar: "Добавить китайский иероглиф",
+        syllable: "Слог",
+        addTibetanSyllable: "Добавить тибетский слог",
+        language: "Язык",
+        addSanskritSyllable: "Добавить санскритский слог",
+        form: "Форма",
+        meaning: "Значение",
+        addRelatedWord: "Добавить родственное слово",
+        pageNumber: "Страница №",
+        segments: "Сегменты",
+        highlighted: "Выделено",
+        addSegment: "Добавить сегмент",
+        openPage: "Открыть страницу",
+        addCorpusExample: "Добавить пример из корпуса"
     },
     About: {
         title: "Тангутское Наследие",
@@ -238,7 +284,8 @@ const ru = {
         role: "Права"
     }, DictionaryIndexPage: {
         title: "Словарь",
-        totalCount: "Всего статей"
+        totalCount: "Всего статей",
+        empty: "Статей нет",
     }
 }
 

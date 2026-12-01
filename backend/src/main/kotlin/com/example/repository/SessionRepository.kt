@@ -24,14 +24,6 @@ class SessionRepository(private val db: Database) {
         } get UserSessions.sessionId
     }
 
-    fun updateSession(session: UserSession) = transaction(db) {
-        UserSessions.update({ UserSessions.sessionId eq session.sessionId }) {
-            it[userId] = session.userId
-            it[role] = session.role
-            it[date] = Instant.now().toEpochMilli()
-        }
-    }
-
     fun deleteSessionById(id: UUID) = transaction(db) {
         UserSessions.deleteWhere { UserSessions.sessionId eq id }
     }

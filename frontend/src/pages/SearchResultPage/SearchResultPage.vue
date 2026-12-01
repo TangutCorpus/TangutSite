@@ -14,8 +14,8 @@
 <script setup lang="ts">
 import {onMounted, ref, watch} from 'vue'
 import {useRoute} from 'vue-router'
-import SearchBar from '@/components/SearchBarComponent/SearchBar.vue'
-import SearchResultCard from '@/pages/SearchResultPage/components/SearchResultCard.vue'
+import SearchBar from '@/components/SearchBar.vue'
+import SearchResultCard from '@/components/SearchResultCard.vue'
 import {search} from "@/helpers/http/sessions.js";
 
 const route = useRoute()

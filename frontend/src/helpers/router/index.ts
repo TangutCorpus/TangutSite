@@ -13,6 +13,10 @@ import TextFragmentEditPage from '@/pages/TextFragmentEditPage/TextFragmentEditP
 import DictionaryArticlePage from "@/pages/DictionaryArticlePage/DictionaryArticlePage.vue";
 import DictionaryArticleEditPage from "@/pages/DictionaryArticleEditPage/DictionaryArticleEditPage.vue";
 import DictionaryPage from "@/pages/DictionaryPage/DictionaryPage.vue";
+import AdminUsersPage from "@/pages/AdminUsersPage/AdminUsersPage.vue";
+import AdminTextsPage from "@/pages/AdminTextsPage/AdminTextsPage.vue";
+import AdminTextPagesPage from "@/pages/AdminTextPagesPage/AdminTextPagesPage.vue";
+import AdminDictionaryArticlesPage from "@/pages/AdminDictionaryArticlesPage/AdminDictionaryArticlesPage.vue";
 
 const routes = [
     {path: '/', component: HomePage},
@@ -39,7 +43,12 @@ const routes = [
     {path: '/library', component: LibraryPage},
     {path: '/about', component: AboutPage},
 
-    {path: '/:pathMatch(.*)*', component: NotFoundPage}
+    {path: '/admin/users', component: AdminUsersPage},
+    {path: '/admin/texts', component: AdminTextsPage},
+    {path: '/admin/pages', component: AdminTextPagesPage},
+    {path: '/admin/dicts', component: AdminDictionaryArticlesPage},
+
+    {path: '/:pathMatch(.*)*', component: NotFoundPage},
 ]
 
 const router = createRouter({

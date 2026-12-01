@@ -18,13 +18,13 @@
 </template>
 
 <script setup lang="ts">
-import {computed, onMounted, Ref, ref} from 'vue'
+import {onMounted, Ref, ref} from 'vue'
 import {useRoute, useRouter} from 'vue-router'
 
-import UserAvatar from '@/pages/UserPage/components/UserAvatar.vue'
-import UserContact from '@/pages/UserPage/components/UserContact.vue'
-import UserBiography from '@/pages/UserPage/components/UserBiography.vue'
-import BaseButton from '@/components/BaseButtonComponent/BaseButtonComponent.vue'
+import UserAvatar from '@/components/UserAvatar.vue'
+import UserContact from '@/components/UserContact.vue'
+import UserBiography from '@/components/UserBiography.vue'
+import BaseButton from '@/components/BaseButtonComponent.vue'
 import DefaultAvatar from '@/assets/images/404.svg'
 import NotFoundPage from '@/pages/NotFoundPage/NotFoundPage.vue'
 import {User} from "@/helpers/http/interfaces";
@@ -48,7 +48,7 @@ const fetchUser = async () => {
   isOwner.value = fetchedUser.id === userId
   user.value = {
     ...fetchedUser,
-    roles: fetchedUser.roles || "EDITOR",
+    roles: fetchedUser.role || "EDITOR",
     avatarUrl: fetchedUser.avatarUrl || DefaultAvatar,
   }
 }

@@ -6,9 +6,9 @@
 
 <script lang="ts" setup>
 import {ref} from 'vue'
-import HeaderNav from '@/components/HeaderNavComponent/HeaderNavComponent.vue'
-import MainContent from '@/components/MainContentComponent/MainContentComponent.vue'
-import AuthComponent from '@/components/AuthComponent/AuthComponent.vue'
+import HeaderNav from '@/components/HeaderNavComponent.vue'
+import MainContent from '@/components/MainContentComponent.vue'
+import AuthComponent from '@/components/AuthComponent.vue'
 
 const showAuth = ref(false)
 

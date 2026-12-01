@@ -64,146 +64,97 @@ export enum UserRoles {
     ADMIN,
 }
 
-export type ComponentRole =
-    | 'semantic'
-    | 'phonetic'
-    | 'chinesePhonetic'
-    | 'other'
-
-export interface CharacterComponent {
-    id: string
+export interface DictionaryArticleRequest {
     character: string
-    role: ComponentRole
-    articleId: string
-}
-
-export interface Reconstruction {
-    id: string
-    author: string
-    year: number
-    value: string
-    deprecated: boolean
-}
-
-export interface DictionaryInfo {
-    id: string
-    name: string
-    year: number
-}
-
-export interface DictionaryReference {
-    dictionaryId: string
-    dictionaryName: string
-    pageOrNumber: string
-}
-
-export interface TangutDictionarySource {
-    sourceId: string
-    sourceName: string
-}
-
-export interface TangutInitial {
-    character: string
-    romanization: string
-    sources: TangutDictionarySource[]
-}
-
-export interface TangutRhyme {
-    number: string
-    chapter?: string
-    sources: TangutDictionarySource[]
-}
-
-export interface Fanqie {
-    characters: string[]
-    romanizedResult: string
-    sources: TangutDictionarySource[]
-}
-
-export interface ChineseCharacterEntry {
-    character: string
-    textId?: string
-    textTitle?: string
-}
-
-export interface TibetanSyllable {
-    syllable: string
-    textId?: string
-}
-
-export interface SanskritSyllable {
-    syllable: string
-    language: string
-}
-
-export interface CharacterImageEntry {
-    imageId: string
-    url: string
-    thumbnail?: string
-}
-
-export interface CharacterImageGroup {
-    textId: string
-    textName: string
-    previewImages: CharacterImageEntry[]
-    collapsedImages: CharacterImageEntry[]
-}
-
-export interface CompoundWord {
-    id: string
-    characters: string
-    translation: string
-    searchCharPosition: number
-    secondCharStrokes?: number
-}
-
-export interface RelatedWord {
-    language: string
-    form: string
-    meaning?: string
-}
-
-export interface CorpusExample {
-    textId: string
-    textTitle: string
-    pageNumber?: number
-    segments: Array<{ text: string; highlighted: boolean }>
+    unicodeCode: string
+    details: string
+    corpusExamples: string
+    gallery: string
 }
 
 export interface DictionaryArticle {
     id: string
     character: string
     unicodeCode: string
-    unicodeKey: string
-    strokeCountUnicode: number
-    strokeCountTotal: number
-
-    components: CharacterComponent[]
-    seaOfWritingAnalysis: string
-
-    reconstructions: Reconstruction[]
-    dictionaryReferences: DictionaryReference[]
-
-    initials: TangutInitial[]
-    tone: string
-    rhymes: TangutRhyme[]
-    fanqie: Fanqie[]
-
-    chineseCharacters: ChineseCharacterEntry[]
-    tibetanSyllables: TibetanSyllable[]
-    sanskritSyllables: SanskritSyllable[]
-
-    imageGroups: CharacterImageGroup[]
-
-    compoundWords: CompoundWord[]
-    relatedWords: RelatedWord[]
-    corpusExamples: CorpusExample[]
+    details: string
+    corpusExamples: string
+    gallery: string
 }
 
-export interface DictionarySearchResult {
+export interface DictionaryItem {
+    id: string;
+    name: string;
+    abbreviation: string;
+}
+
+export interface ArticleParsedDetails {
+    elements: Array<{ char: string; ref: string; usage: 'semantic' | 'phonetic' | 'chinese_phonetic' | 'other' }>;
+    reconstructions: Array<{ value: string; type: 'main' | 'obsolete' }>;
+    dictPages: Array<{ dictId: string; page: string }>;
+    raw: {
+        unicodeRadical: string;
+        unicodeStrokes: string;
+        totalStrokes: string;
+        initialsTonesRhymes: Array<{ dictId: string; value: string }>;
+        fanqie: string;
+        structureAnalysis: string;
+        chineseChars: string;
+        tibetanSyllables: string;
+        sanskritSyllables: string;
+        cognates: string;
+    };
+}
+
+export interface GalleryImage {
+    imageId: string;
+    isPrimary: boolean;
+}
+
+export interface GalleryTextGroup {
+    textName: string;
+    images: GalleryImage[];
+}
+
+export interface CompoundWord {
+    word: string;
+    translation: string;
+}
+
+export interface ParsedGalleryImage {
+    imageId: string
+    isPrimary: boolean
+    comment: string
+}
+
+export interface ParsedGalleryTextGroup {
+    textName: string
+    images: ParsedGalleryImage[]
+}
+
+export interface ParsedGallery {
+    textGroups: ParsedGalleryTextGroup[]
+    compoundWords: { word: string; translation: string }[]
+}
+
+export interface CorpusExample {
+    textId: string;
+    tangutText: string;
+    translation: string;
+}
+
+export interface ParsedExamples {
+    items: CorpusExample[];
+}
+
+export interface DictionaryReferenceRequest {
+    name: String
+    abbreviation: String
+    version: String
+}
+
+export interface DictionaryReference {
     id: string
-    character: string
-    translation: string
-    strokeCount: number
-    searchCharPosition: number
+    name: String
+    abbreviation: String
+    version: String
 }

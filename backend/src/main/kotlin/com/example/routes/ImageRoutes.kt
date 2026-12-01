@@ -11,30 +11,31 @@ import java.util.*
 
 fun Route.imageRoutes(imageService: ImageService) {
     post("/image/upload") {
-        val multipart = call.receiveMultipart()
-        var imageId: UUID? = null
+        val multipart = call.receiveMultipart(formFieldLimit = 50L * 1024 * 1024)
+        val ids = mutableListOf<UUID>()
 
         multipart.forEachPart { part ->
-            if (part is PartData.FileItem) {
-                if (imageId != null) {
-                    throw BadRequestException("Only one file is allowed per request")
+            try {
+                if (part is PartData.FileItem) {
+                    ids += imageService.store(part)
                 }
-                imageId = imageService.store(part)
+            } finally {
+                part.dispose()
             }
-            part.dispose()
         }
-
-        if (imageId != null) {
-            call.respond(HttpStatusCode.Created, mapOf("id" to imageId.toString()))
-        } else {
-            call.respond(HttpStatusCode.BadRequest, "No image uploaded")
+        if (ids.isEmpty()) {
+            throw BadRequestException("No images uploaded")
         }
+        call.respond(
+            HttpStatusCode.Created, mapOf(
+                "ids" to ids.map(UUID::toString)
+            )
+        )
     }
 
     get("/images/{id}") {
-        val id = call.parameters["id"]?.let { UUID.fromString(it) } ?: throw BadRequestException("Invalid UUID format")
-
-        val imageFile = imageService.getImage(id)
-        call.respondFile(imageFile)
+        val id = call.parameters["id"]?.let(UUID::fromString) ?: throw BadRequestException("Invalid UUID")
+        val file = imageService.getImage(id)
+        call.respondFile(file)
     }
 }
